@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiazala Community Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__overlay"></div>
+    <div class="hero__content container">
+      <p class="eyebrow">Community Marketplace</p>
+      <h1>Kiazala Farmer-to-Community Exchange</h1>
+      <p class="subtitle">Buy local. Sell local. Grow together.</p>
+      <div class="role-actions" aria-label="Choose your role">
+        <button class="btn" data-role="buyer">Sign in as Buyer/Consumer</button>
+        <button class="btn" data-role="seller">Sign in as Seller/Producer</button>
+        <button class="btn btn--alt" data-role="admin">Open Admin Panel</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-grid">
+    <section id="account-section" class="card">
+      <h2>Account Creation</h2>
+      <p id="role-hint">Select a role above to continue.</p>
+      <form id="account-form">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" minlength="6" required />
+        </div>
+
+        <div id="seller-extra" class="hidden">
+          <div class="field">
+            <label for="businessName">Business Name</label>
+            <input id="businessName" name="businessName" />
+          </div>
+          <div class="field">
+            <label for="location">Location</label>
+            <input id="location" name="location" placeholder="e.g. Morogoro" />
+          </div>
+          <div class="field">
+            <label for="bio">Short Bio</label>
+            <textarea id="bio" name="bio" rows="2"></textarea>
+          </div>
+          <div class="field">
+            <label for="docs">Verification Document URL (optional)</label>
+            <input id="docs" name="docs" type="url" />
+          </div>
+        </div>
+
+        <button class="btn" type="submit">Create Account</button>
+      </form>
+      <p id="account-msg" class="status"></p>
+    </section>
+
+    <section id="seller-section" class="card hidden">
+      <h2>List a New Product (Producers)</h2>
+      <form id="product-form">
+        <div class="field">
+          <label for="productName">Product Name</label>
+          <input id="productName" required />
+        </div>
+        <div class="field">
+          <label for="productDesc">Description</label>
+          <textarea id="productDesc" rows="2" required></textarea>
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option value="">Select category</option>
+            <option>Cereals</option>
+            <option>Vegetables</option>
+            <option>Fruits</option>
+            <option>Legumes</option>
+            <option>Dairy</option>
+            <option>Livestock</option>
+            <option>Spices</option>
+          </select>
+        </div>
+        <div class="inline-fields">
+          <div class="field">
+            <label for="quantity">Selling Quantity</label>
+            <select id="quantity" required>
+              <option value="">Select unit</option>
+              <option>Per Kilogram</option>
+              <option>Per Liter</option>
+              <option>Per Bundle</option>
+              <option>Per Basket</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="price">Price</label>
+            <input id="price" type="number" min="0" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="imageUrl">Image URL</label>
+          <input id="imageUrl" type="url" placeholder="https://..." />
+        </div>
+        <button class="btn" type="submit">Publish Product</button>
+      </form>
+      <p id="product-msg" class="status"></p>
+      <h3>My Listings</h3>
+      <ul id="seller-listings" class="list"></ul>
+    </section>
+
+    <section id="buyer-section" class="card hidden">
+      <h2>Browse Products (Buyers)</h2>
+      <div class="filters">
+        <input id="search" placeholder="Search by keyword or natural language" />
+        <select id="filter-category">
+          <option value="">All Categories</option>
+          <option>Cereals</option>
+          <option>Vegetables</option>
+          <option>Fruits</option>
+          <option>Legumes</option>
+          <option>Dairy</option>
+          <option>Livestock</option>
+          <option>Spices</option>
+        </select>
+        <input id="max-price" type="number" min="0" placeholder="Max price" />
+      </div>
+      <div id="products" class="product-grid"></div>
+      <h3>Cart</h3>
+      <ul id="cart" class="list"></ul>
+      <button id="checkout" class="btn">Checkout</button>
+      <p id="checkout-msg" class="status"></p>
+    </section>
+
+    <section id="admin-section" class="card hidden">
+      <h2>Admin Control Panel</h2>
+      <div class="admin-panels">
+        <div>
+          <h3>Pending Seller Approvals</h3>
+          <ul id="pending-sellers" class="list"></ul>
+        </div>
+        <div>
+          <h3>Activity Feed</h3>
+          <ul id="activity-feed" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>AI Assistant (Gemini SDK)</h2>
+      <p>Use natural language in English or Swahili for support and product discovery.</p>
+      <div class="filters">
+        <input id="chat-input" placeholder="e.g. Ninaweza kupata matunda ya bei nafuu?" />
+        <button id="chat-send" class="btn btn--alt">Ask</button>
+      </div>
+      <p id="chat-output" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Reviews and Feedback</h2>
+      <form id="review-form">
+        <div class="field">
+          <label for="sellerReview">Seller</label>
+          <input id="sellerReview" required />
+        </div>
+        <div class="field">
+          <label for="rating">Rating (1-5)</label>
+          <input id="rating" type="number" min="1" max="5" required />
+        </div>
+        <div class="field">
+          <label for="reviewText">Review</label>
+          <textarea id="reviewText" rows="2" required></textarea>
+        </div>
+        <button class="btn" type="submit">Submit Review</button>
+      </form>
+
+      <form id="feedback-form">
+        <div class="field">
+          <label for="feedbackText">Platform Feedback</label>
+          <textarea id="feedbackText" rows="2" required></textarea>
+        </div>
+        <button class="btn btn--alt" type="submit">Send Feedback</button>
+      </form>
+      <p id="feedback-msg" class="status"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
